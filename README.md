@@ -1,0 +1,1 @@
+A VLSI design project focused on the implementation and analysis of a 4-bit Carry Look-Ahead Adder (CLA) and a SIMD (Single Instruction, Multiple Data) architecture using Verilog and transistor-level CMOS design.
