@@ -1,0 +1,45 @@
+* SPICE Netlist for nor2 (extracted from nor2.mag)
+.include TSMC_180nm.txt
+.global vdd gnd
+.param LAMBDA=0.09u
+
+VDD vdd gnd 1.8
+VA a gnd PULSE(0 1.8 45n 100p 100p 40n 80n)
+VB b gnd PULSE(0 1.8 10n 100p 100p 20n 40n)
+
+* nor2 Transistor Netlist
+M0 out a gnd gnd CMOSN W={6*LAMBDA} L={2*LAMBDA}
++AS={5*(6*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(6*LAMBDA)}
++AD={5*(6*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(6*LAMBDA)}
+
+M1 gnd b out gnd CMOSN W={6*LAMBDA} L={2*LAMBDA}
++AS={5*(6*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(6*LAMBDA)}
++AD={5*(6*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(6*LAMBDA)}
+
+M2 n1 a vdd vdd CMOSP W={24*LAMBDA} L={2*LAMBDA}
++AS={5*(24*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(24*LAMBDA)}
++AD={5*(24*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(24*LAMBDA)}
+
+M3 out b n1 vdd CMOSP W={24*LAMBDA} L={2*LAMBDA}
++AS={5*(24*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(24*LAMBDA)}
++AD={5*(24*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(24*LAMBDA)}
+
+CLOAD out gnd 10f
+
+.control
+set hcopypscolor=1
+set color0=white
+set color1=black
+set color2=red
+set color3=blue
+tran 5p 80n 0 5p
+set curplottitle="nor2_input_vs_output"
+plot v(a) v(b) v(out)
+
+meas tran tPHL_b trig v(b) val=0.9 rise=1 targ v(out) val=0.9 fall=1
+meas tran tPLH_b trig v(b) val=0.9 fall=1 targ v(out) val=0.9 rise=1
+meas tran tPD param='(tPLH_b+tPHL_b)/2'
+let f_max = 1 / (tPLH_b + tPHL_b)
+print f_max
+.endc
+.end

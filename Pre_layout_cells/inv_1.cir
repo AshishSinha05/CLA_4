@@ -1,0 +1,36 @@
+* SPICE Netlist for inv_1 (extracted from inv_1.mag)
+.include TSMC_180nm.txt
+.global vdd gnd
+.param LAMBDA=0.09u
+
+VDD vdd gnd 1.8
+VIN in gnd PULSE(0 1.8 10n 100p 100p 20n 40n)
+
+* inv_1 Transistor Netlist
+M0 out in gnd gnd CMOSN W={6*LAMBDA} L={2*LAMBDA}
++AS={5*(6*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(6*LAMBDA)}
++AD={5*(6*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(6*LAMBDA)}
+
+M1 out in vdd vdd CMOSP W={12*LAMBDA} L={2*LAMBDA}
++AS={5*(12*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(12*LAMBDA)}
++AD={5*(12*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(12*LAMBDA)}
+
+CLOAD out gnd 10f
+
+.control
+set hcopypscolor=1
+set color0=white
+set color1=black
+set color2=red
+set color3=blue
+tran 5p 60n 0 5p
+set curplottitle="inv_1_input_vs_output"
+plot v(in) v(out)
+
+meas tran tPHL trig v(in) val=0.9 rise=1 targ v(out) val=0.9 fall=1
+meas tran tPLH trig v(in) val=0.9 fall=1 targ v(out) val=0.9 rise=1
+meas tran tPD param='(tPLH+tPHL)/2'
+let f_max = 1 / (tPLH + tPHL)
+print f_max
+.endc
+.end

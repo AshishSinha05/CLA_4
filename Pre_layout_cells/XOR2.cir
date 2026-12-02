@@ -1,0 +1,70 @@
+* SPICE Netlist for XOR2 (extracted from XOR2.mag)
+.include TSMC_180nm.txt
+.global vdd gnd
+.param LAMBDA=0.09u
+
+VDD vdd gnd 1.8
+VA A gnd PULSE(0 1.8 45n 100p 100p 40n 80n)
+VB B gnd PULSE(0 1.8 10n 100p 100p 20n 40n)
+
+* XOR2 Transistor Netlist
+M0 gnd A n1 gnd CMOSN W={6*LAMBDA} L={2*LAMBDA}
++AS={5*(6*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(6*LAMBDA)}
++AD={5*(6*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(6*LAMBDA)}
+
+M1 n1 B gnd gnd CMOSN W={6*LAMBDA} L={2*LAMBDA}
++AS={5*(6*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(6*LAMBDA)}
++AD={5*(6*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(6*LAMBDA)}
+
+M2 n2 A Y gnd CMOSN W={12*LAMBDA} L={2*LAMBDA}
++AS={5*(12*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(12*LAMBDA)}
++AD={5*(12*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(12*LAMBDA)}
+
+M3 gnd B n2 gnd CMOSN W={12*LAMBDA} L={2*LAMBDA}
++AS={5*(12*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(12*LAMBDA)}
++AD={5*(12*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(12*LAMBDA)}
+
+M4 Y n1 gnd gnd CMOSN W={6*LAMBDA} L={2*LAMBDA}
++AS={5*(6*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(6*LAMBDA)}
++AD={5*(6*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(6*LAMBDA)}
+
+M5 n3 A vdd vdd CMOSP W={24*LAMBDA} L={2*LAMBDA}
++AS={5*(24*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(24*LAMBDA)}
++AD={5*(24*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(24*LAMBDA)}
+
+M6 n1 B n3 vdd CMOSP W={24*LAMBDA} L={2*LAMBDA}
++AS={5*(24*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(24*LAMBDA)}
++AD={5*(24*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(24*LAMBDA)}
+
+M7 Y A n4 vdd CMOSP W={24*LAMBDA} L={2*LAMBDA}
++AS={5*(24*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(24*LAMBDA)}
++AD={5*(24*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(24*LAMBDA)}
+
+M8 n4 B Y vdd CMOSP W={24*LAMBDA} L={2*LAMBDA}
++AS={5*(24*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(24*LAMBDA)}
++AD={5*(24*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(24*LAMBDA)}
+
+M9 vdd n1 n4 vdd CMOSP W={24*LAMBDA} L={2*LAMBDA}
++AS={5*(24*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(24*LAMBDA)}
++AD={5*(24*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(24*LAMBDA)}
+
+CLOAD Y gnd 10f
+
+.control
+set hcopypscolor=1
+set color0=white
+set color1=black
+set color2=red
+set color3=blue
+tran 5p 90n 0 5p
+set curplottitle="XOR2_input_vs_output"
+plot v(A) v(B) v(Y)
+
+meas tran tPLH_B_noninv trig v(B) val=0.9 rise=1 targ v(Y) val=0.9 rise=1
+meas tran tPHL_B_noninv trig v(B) val=0.9 fall=1 targ v(Y) val=0.9 fall=1
+meas tran tPHL_B_inv    trig v(B) val=0.9 rise=2 targ v(Y) val=0.9 fall=2
+meas tran tPLH_B_inv    trig v(B) val=0.9 fall=2 targ v(Y) val=0.9 rise=2
+let f_max = 1 / (tPLH_B_noninv + tPHL_B_noninv)
+print f_max
+.endc
+.end
