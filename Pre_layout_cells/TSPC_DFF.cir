@@ -1,4 +1,4 @@
-* SPICE Netlist for TSPC_DFF (extracted from TSPC_DFF.mag)
+
 .include TSMC_180nm.txt
 .global vdd gnd
 .param LAMBDA=0.09u
