@@ -1,4 +1,4 @@
-* SPICE Netlist for AOI21 (extracted from AOI21.mag)
+
 .include TSMC_180nm.txt
 .global vdd gnd
 .param LAMBDA=0.09u
