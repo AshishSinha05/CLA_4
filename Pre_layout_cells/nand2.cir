@@ -1,0 +1,44 @@
+.include TSMC_180nm.txt
+.global vdd gnd
+.param LAMBDA=0.09u
+
+VDD vdd gnd 1.8
+VA A gnd PULSE(0 1.8 5n 100p 100p 40n 80n)
+VB B gnd PULSE(0 1.8 15n 100p 100p 20n 40n)
+
+* nand2 Transistor Netlist
+M0 n1 A gnd gnd CMOSN W={12*LAMBDA} L={2*LAMBDA}
++AS={5*(12*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(12*LAMBDA)}
++AD={5*(12*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(12*LAMBDA)}
+
+M1 out B n1 gnd CMOSN W={12*LAMBDA} L={2*LAMBDA}
++AS={5*(12*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(12*LAMBDA)}
++AD={5*(12*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(12*LAMBDA)}
+
+M2 out A vdd vdd CMOSP W={12*LAMBDA} L={2*LAMBDA}
++AS={5*(12*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(12*LAMBDA)}
++AD={5*(12*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(12*LAMBDA)}
+
+M3 vdd B out vdd CMOSP W={12*LAMBDA} L={2*LAMBDA}
++AS={5*(12*LAMBDA)*2*LAMBDA} PS={10*LAMBDA+2*(12*LAMBDA)}
++AD={5*(12*LAMBDA)*2*LAMBDA} PD={10*LAMBDA+2*(12*LAMBDA)}
+
+CLOAD out gnd 10f
+
+.control
+set hcopypscolor=1
+set color0=white
+set color1=black
+set color2=red
+set color3=blue
+tran 5p 80n 0 5p
+set curplottitle="nand2_input_vs_output"
+plot v(A) v(B) v(out)
+
+meas tran tPHL_B trig v(B) val=0.9 rise=1 targ v(out) val=0.9 fall=1
+meas tran tPLH_B trig v(B) val=0.9 fall=1 targ v(out) val=0.9 rise=1
+meas tran tPD param='(tPLH_B+tPHL_B)/2'
+let f_max = 1 / (tPLH_B + tPHL_B)
+print f_max
+.endc
+.end
