@@ -1,4 +1,4 @@
-* SPICE Netlist for SIMD_8_BIT_ADDER (matching SIMD_8_BIT_ADDER.mag)
+
 .include TSMC_180nm.txt
 .global vdd gnd
 .param LAMBDA=0.09u
