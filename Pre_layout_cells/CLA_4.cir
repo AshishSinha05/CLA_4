@@ -1,4 +1,4 @@
-* SPICE Netlist for CLA_4 (matching CLA_4.mag)
+
 .include TSMC_180nm.txt
 .global vdd gnd
 .param LAMBDA=0.09u
@@ -283,10 +283,9 @@ while (t_cur >= 350p) & (running = 1)
     end
 end
 
-echo "----------------------------------------"
+
 echo "Highest working TCLK =" $&t_min_pass "s"
 echo "Highest working Freq =" $&f_max_work "Hz"
-echo "----------------------------------------"
 
 * Re-run and plot at the highest working frequency
 if t_min_pass > 0
