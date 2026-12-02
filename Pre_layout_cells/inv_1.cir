@@ -1,4 +1,4 @@
-* SPICE Netlist for inv_1 (extracted from inv_1.mag)
+
 .include TSMC_180nm.txt
 .global vdd gnd
 .param LAMBDA=0.09u
